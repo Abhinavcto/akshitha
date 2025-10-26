@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Akshithaah!</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Georgia',serif;
+  background:linear-gradient(135deg,#fce4ec,#e1bee7,#ffffff);
+  overflow-x:hidden;
+}
+
+/* --- Floating decorations --- */
+.floating-heart{position:absolute;animation:float 6s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.floating-balloon{position:absolute;animation:balloonFloat 8s ease-in-out infinite;}
+@keyframes balloonFloat{0%,100%{transform:translateY(0)rotate(0)}50%{transform:translateY(-30px)rotate(5deg)}}
+
+/* --- 3D cake --- */
+.cake{perspective:1000px;}
+.cake-3d{transform-style:preserve-3d;animation:rotateCake 10s infinite linear;}
+@keyframes rotateCake{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+
+/* --- Love meter --- */
+.love-meter{width:100%;height:20px;background:#e0e0e0;border-radius:10px;overflow:hidden;}
+.love-fill{width:100%;height:100%;background:linear-gradient(90deg,#ff69b4,#ffb6c1);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+/* ❤️ Floating Emoji Animation */
+.love-emoji{
+  position:fixed;
+  font-size:2rem;
+  animation:floatUp 6s linear forwards;
+  z-index:9999;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) scale(.5);opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+/* 🎊 Confetti Burst */
+.confetti{
+  position:fixed;
+  width:10px;height:10px;
+  background:hsl(var(--hue),100%,50%);
+  top:50%;left:50%;
+  opacity:.9;border-radius:50%;
+  animation:pop 2s ease-out forwards;
+  pointer-events:none;
+  z-index:9999;
+}
+@keyframes pop{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0;}
+}
+</style>
+</head>
+
+<body class="relative min-h-screen">
+
+<!-- Floating Hearts and Balloons -->
+<div class="floating-heart text-4xl text-pink-400" style="left:10%;top:20%;">❤️</div>
+<div class="floating-heart text-4xl text-lavender-400" style="left:80%;top:40%;">💖</div>
+<div class="floating-balloon text-6xl" style="left:20%;top:60%;">🎈</div>
+<div class="floating-balloon text-6xl" style="left:70%;top:80%;">🎈</div>
+
+<!-- Landing Animation -->
+<div id="landing" class="fixed inset-0 bg-white flex items-center justify-center z-50">
+  <h1 id="title" class="text-4xl md:text-6xl font-bold text-pink-600 opacity-0" style="font-family:'Georgia',serif;">
+    🎉 Happy Birthday My Dearest Best Friend Akshithaah!! 🎂
+  </h1>
+</div>
+
+<!-- Main -->
+<div id="main" class="opacity-0">
+
+  <!-- Countdown -->
+  <section class="py-16 text-center">
+    <h2 class="text-3xl md:text-5xl font-semibold text-purple-600 mb-8">You've Lived For:</h2>
+    <div id="countdown" class="text-2xl md:text-4xl font-bold text-pink-500"></div>
+  </section>
+
+  <!-- Cake -->
+  <section class="py-16 text-center">
+    <div class="cake mx-auto w-64 h-64 relative">
+      <div class="cake-3d">
+        <img src="img/cake.png" alt="Birthday Cake" class="w-full h-full rounded-full shadow-lg object-cover">
+      </div>
+    </div>
+    <a href="https://sherryuser.github.io/cake-blow/" target="_blank"
+       class="inline-block mt-4 px-6 py-2 bg-pink-500 text-white rounded-full hover:bg-pink-600 transition">Blow Candles 🎂</a>
+  </section>
+
+  <!-- Memories -->
+  <section class="py-16 text-center">
+    <h2 class="text-3xl md:text-5xl font-semibold text-purple-600 mb-8">Memories</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center px-4">
+      <img src="img/img1.jpg" alt="Photo1" class="w-full max-w-xs h-64 object-cover rounded-2xl shadow-lg">
+      <img src="img/img2.jpg" alt="Photo2" class="w-full max-w-xs h-64 object-cover rounded-2xl shadow-lg">
+    </div>
+    <p class="mt-6 text-lg md:text-xl text-pink-600">Every moment with you is special ❤️</p>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-16 text-center">
+    <h2 class="text-3xl md:text-5xl font-semibold text-purple-600 mb-8">Memory Gallery</h2>
+    <div class="flex flex-wrap justify-center gap-6 px-4">
+      <img src="img/img3.jpg" class="w-full sm:w-1/2 md:w-1/4 h-64 object-cover rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105">
+      <img src="img/img4.jpg" class="w-full sm:w-1/2 md:w-1/4 h-64 object-cover rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105">
+      <img src="img/img5.jpg" class="w-full sm:w-1/2 md:w-1/4 h-64 object-cover rounded-2xl shadow-lg transition-transform duration-300 hover:scale-105">
+    </div>
+  </section>
+
+  <!-- Love Meter -->
+  <section class="py-16 text-center">
+    <h2 class="text-3xl md:text-5xl font-semibold text-purple-600 mb-8">Our Love Meter</h2>
+    <div class="love-meter mx-auto w-80"><div class="love-fill"></div></div>
+    <p class="mt-4 text-xl text-pink-600">100% Forever ❤️</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-purple-600">
+    <p>Made with ❤️ by Abhinav for his dearest Akshithaah</p>
+  </footer>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-40 hidden">
+  <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+    <p class="text-2xl text-pink-600 mb-4">🎁 Tap to open your birthday surprise!</p>
+    <button id="open-card" class="px-6 py-2 bg-purple-500 text-white rounded-full">Open</button>
+  </div>
+</div>
+
+<!-- Card -->
+<div id="card" class="fixed inset-0 bg-white flex items-center justify-center z-50 hidden">
+  <div class="bg-pink-100 p-8 rounded-lg shadow-lg max-w-lg text-center">
+    <h2 class="text-3xl font-bold text-purple-600 mb-4">Happy Birthday!</h2>
+    <p class="text-lg text-gray-700">
+      Dear Akshithaah,<br>
+      Happy Birthday, my Monneyy 💖<br>
+      Everything that happened since the day we met feels like a beautiful coincidence—from meeting you, to loving you, to creating all these memories together.
+      It’s been such a happy journey, and I want it to stay that way forever.<br>
+      Thank you for being there for me, for loving me the way you do even when I had nothing. You mean everything to me ❤️<br><br>
+      <strong>Abhinav ❤️</strong>
+    </p>
+    <button id="close-card" class="mt-4 px-6 py-2 bg-pink-500 text-white rounded-full">Close</button>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="bg-music" loop autoplay muted playsinline>
+  <source src="img/music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// --- Landing animation ---
+gsap.to("#title",{duration:2,opacity:1,delay:2});
+gsap.to("#landing",{duration:1,opacity:0,delay:4,onComplete:()=>{
+  document.getElementById('landing').style.display='none';
+  gsap.to("#main",{duration:1,opacity:1});
+}});
+
+// --- Countdown ---
+function updateCountdown(){
+  const birthDate=new Date('2005-10-27T00:00:00');
+  const now=new Date();
+  const diff=now-birthDate;
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const minutes=Math.floor((diff%(1000*60*60))/ (1000*60));
+  const seconds=Math.floor((diff%(1000*60))/1000);
+  document.getElementById('countdown').innerText=
+    `${days} days ${hours} hours ${minutes} minutes ${seconds} seconds 💖`;
+}
+setInterval(updateCountdown,1000);updateCountdown();
+
+// --- Popup after 5s ---
+setTimeout(()=>document.getElementById('popup').classList.remove('hidden'),5000);
+
+// --- Confetti + emoji ---
+function createConfettiBurst(){
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');
+    c.classList.add('confetti');
+    c.style.setProperty('--hue',Math.random()*360);
+    c.style.setProperty('--x',`${(Math.random()-.5)*300}px`);
+    c.style.setProperty('--y',`${(Math.random()-.5)*300}px`);
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+function createLoveEmoji(){
+  const emojis=['❤️','💖','💘','💝','💕','💞'];
+  const e=document.createElement('div');
+  e.classList.add('love-emoji');
+  e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=1.5+Math.random()*2+'rem';
+  e.style.animationDuration=4+Math.random()*3+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+}
+setTimeout(()=>setInterval(createLoveEmoji,600),4500);
+
+// --- Open / close card ---
+document.getElementById('open-card').addEventListener('click',()=>{
+  document.getElementById('popup').classList.add('hidden');
+  document.getElementById('card').classList.remove('hidden');
+  gsap.from("#card",{duration:1,scale:0,ease:"back.out(1.7)"});
+  createConfettiBurst();
+});
+document.getElementById('close-card').addEventListener('click',()=>{
+  document.getElementById('card').classList.add('hidden');
+});
+
+// --- Auto-play music ---
+window.addEventListener("load",()=>{
+  const music=document.getElementById("bg-music");
+  const playMusic=()=>{
+    music.muted=false;
+    music.play().catch(()=>{});
+  };
+  playMusic();
+  document.body.addEventListener("click",playMusic,{once:true});
+});
+</script>
+</body>
+</html>
